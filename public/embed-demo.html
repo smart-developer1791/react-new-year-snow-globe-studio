@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snow globe embed test</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #e8eef5; color: #233447; font: 15px/1.55 system-ui, sans-serif }
+    main { max-width: 860px; padding: 18px 14px 28px; margin: auto }
+    h1 { font-size: 1.35rem; margin: 0 0 8px }
+    details { margin: 12px 0 }
+    summary { cursor: pointer }
+    #narrow:checked ~ #snow-globe-mount { max-width: 310px; margin-inline: auto }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Snow globe embed test</h1>
+    <input id="narrow" type="checkbox">
+    <label for="narrow">Use a narrow container</label>
+    <details>
+      <summary>Test a control on the host page</summary>
+      <p>This section belongs to the host page.</p>
+    </details>
+    <p id="receipt" role="status">The host is waiting for a widget event.</p>
+    <div id="snow-globe-mount"></div>
+  </main>
+  <script>
+    document.addEventListener('new-year-snow-globe:shake', event => {
+      const detail = event.detail;
+      document.getElementById('receipt').textContent = detail.title + ' · shake ' + detail.shakes + '.';
+    });
+  </script>
+  <script defer src="./new-year-snow-globe.js" data-target="#snow-globe-mount"></script>
+</body>
+</html>
